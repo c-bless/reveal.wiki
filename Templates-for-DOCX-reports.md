@@ -1,7 +1,6 @@
-# Templates for DOCX reports
 The predefined reports available under "SYSTEM REVIEWS" -> "Reports"  could be used to export data into DOCX files based on a specific template. 
 
-## General information 
+# General information 
 Each function generating a report has a `report` object injected. The following fields are available: 
 - name
 - category
@@ -21,7 +20,7 @@ Each function generating a report has a `report` object injected. The following 
 
 ```
 
-## HostReports 
+# HostReports 
 For reports generating a list of hosts a "HostReport" template could be used. Beside the `report` object a list of `hosts` is injected. A host object has a large amount of attributes as well as lists of referenced objects that could be accessed. The following attributes are directly accessible: 
 * id
 * Hostname
@@ -73,6 +72,18 @@ For reports generating a list of hosts a "HostReport" template could be used. Be
 * WSHEnabled
 * WSHRemote
 
+**Example**:
+```
+{% if hosts %}
+
+{% for h in hosts %}
+{{ h.Hostname  }} / {{ h.SystemGroup  }} / {{ h.Location  }} / {{ h.OSName  }}
+{% endfor %}
+
+{% endif %}
+
+```
+
 Furthermore the following references exist which allow to iterate through those objects as well.
 
 * PSInstalledVersions
@@ -94,10 +105,11 @@ Furthermore the following references exist which allow to iterate through those 
 
 **Example**:
 ```
-{% if hosts %}
-
-{% for h in hosts %}
-{{ h.Hostname  }} / {{ h.SystemGroup  }} / {{ h.Location  }} / {{ h.OSName  }}
+...
+{% for hf in hosts.Hotfixes %}
+{{ hf.HotfixId  }}
+{{ hf.InstalledOn  }}
+{{ hf.Description  }}
 {% endfor %}
 
 {% endif %}
