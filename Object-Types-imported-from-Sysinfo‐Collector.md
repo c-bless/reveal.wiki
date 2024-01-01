@@ -130,6 +130,20 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
 
 # NetIPAddress object
+
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| AddressFamily    | String | either `IPv6` or `IPv4` | 
+| Prefix | String | (e.g., `16`) |
+| IP | String | (e.g., `192.168.1.1`) |
+| Type | String | (e.g., `Unicast`) |
+| InterfaceAlias | String | (e.g., `Ethernet`) |
+| Host_id | String | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+    
+
 # Printer object
 # Service object 
 # User object
