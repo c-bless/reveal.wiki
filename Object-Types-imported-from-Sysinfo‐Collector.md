@@ -145,7 +145,31 @@ A host object has a large amount of attributes as well as lists of referenced ob
     
 
 # Printer object
+
+
+
 # Service object 
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Caption    | String | (e.g., `DHCP Client`) | 
+| Description | String | (e.g., ``) | 
+| Name | String | (e.g., `Dhcp`) | 
+| StartMode | String | (e.g., `Auto`) | 
+| PathName | String | (e.g., `C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p`) |
+| Started | String | (e.g., `True`) |
+| StartName | String | (e.g., ``) |
+| SystemName | String | (e.g., ``) |
+| DisplayName | String | (e.g., `DHCP Client`) |
+| Running | String | (e.g., ``) |
+| AcceptStop | String | (e.g., `True`) |
+| AcceptPause | String | (e.g., `True`) |
+| ProcessId | String | (e.g., `1148`) |
+| DelayedAutoStart | String | (e.g., `False`) |
+| BinaryPermissionsStr | String | (e.g., SNIP: `DhcpNT AUTHORITY\SYSTEM AllowReadAndExecute, Synchronize `)| 
+
+
 # User object
 # Group object
 # Share object
