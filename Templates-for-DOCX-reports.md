@@ -8,6 +8,7 @@ Each function generating a report has a `report` object injected. The following 
 - description
 
 **Example**:
+
 ```
 {% if report %}
 
