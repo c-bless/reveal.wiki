@@ -54,26 +54,11 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | WSHTrustPolicy |String | Trust policy for WSH |
 | WSHEnabled | Boolean| Specifies if WSH is enabled |
 | WSHRemote |Boolean | Specifies if WSH remote is enabled |
-
-**Example**:
-```
-{% if hosts %}
-
-{% for h in hosts %}
-{{ h.Hostname  }} / {{ h.SystemGroup  }} / {{ h.Location  }} / {{ h.OSName  }}
-{% endfor %}
-
-{% endif %}
-
-```
-
-Furthermore the following references exist which allow to iterate through those objects as well.
-| Attribute     | Type     | Description                  |
-| ------------- |:---------|:-----------------------------|
-| PSInstalledVersions | | |
-| Hotfixes | | |
-| DefenderSettings | | |
-| Printers | | |
+| PSInstalledVersions | list | list of PSInstalledVersions objects |
+| Hotfixes | list | list of [Hotfix objects]((https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) |
+| DefenderSettings | list | list of DefenderSetting objects |
+| - | - |List fields with referenced objects | 
+| Printers | list | list of [Printer objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) |
 | NetAdapters | | |
 | NetIPAddresses | | |
 | Services | | |
@@ -87,3 +72,34 @@ Furthermore the following references exist which allow to iterate through those 
 | PathACLChecks | | |
 | Routes | | |
 | NTP  | | |
+
+
+**Example**:
+```
+{% if hosts %}
+
+{% for h in hosts %}
+{{ h.Hostname  }} / {{ h.SystemGroup  }} / {{ h.Location  }} / {{ h.OSName  }}
+{% endfor %}
+
+{% endif %}
+
+```
+
+
+# PSInstalledVersions object
+# Hotfix object
+# NetAdapter object
+# NetIPAddress object
+# Printer object
+# Service object 
+# User object
+# Group object
+# Share object
+# Product object
+# ConfigCheck object
+# RegistryCheck object
+# FileExistCheck object
+# PathACLCheck object
+# Route object
+# NTP object
