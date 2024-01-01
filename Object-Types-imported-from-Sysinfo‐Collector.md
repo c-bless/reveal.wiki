@@ -168,10 +168,61 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | ProcessId | String | (e.g., `1148`) |
 | DelayedAutoStart | String | (e.g., `False`) |
 | BinaryPermissionsStr | String | (e.g., SNIP: `DhcpNT AUTHORITY\SYSTEM AllowReadAndExecute, Synchronize `)| 
+| BinaryPermissions | list | list of [ServiceACL objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#serviceacl-object) that specify the user permissions on the service binary |
+| Host_id | String | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
+
+# ServiceACL object 
+Used to store binary permissions per service and user. 
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name    | String | e.g., `TimeBrokerSvc` | 
+| AccountName | String | (e.g., `BUILTIN\Administrators`) |
+| AccessControlType | String | (e.g., `Allow`) |
+| AccessRight | String | (e.g., `ReadAndExecute, Synchronize`) |
+| Service_id | String | foreign Key for Service object | 
+| Service | String | reference to [Service object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#service-object) | 
 
 
 # User object
+
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| AccountType    | String | Type of account (e.g., `512` = Normal account) | 
+| Domain | String | Name of the Windows domain to which a user account belongs (e.g., `HMI1`) |
+| Name | String | Name of the Windows user account (e.g., `Administrator`) |
+| Disabled | Boolean | `True` if account is disabled, `False` if account is enabled |
+| LocalAccount | Boolean | `True` if account is a local account , `False` if account is a domain account |
+| Description | String | Description of the account. (e.g., `Built-in account for administering the computer/domain`) |
+| SID | String | Security identifier (SID) for this account (e.g., `S-1-5-21-3151222824-1539154797-3285116316-500`) |
+| Lockout | Boolean | If true, the user account is locked out of the Windows operating system. |
+| PasswordRequired | Boolean | If true, a password is required on a Windows user account. If false, this account does not require a password.|
+| Host_id | String | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
+
 # Group object
+
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name    | String | Name of the Windows group account on the domain  (e.g., `Server Operators`) | 
+| Caption    | String | A short textual description of the object (e.g., `DC\Server Operators`) | 
+| Description | String | A textual description of the object (e.g., `Members can administer domain servers`) |
+| SID | String | Security identifier (SID) for this account (e.g., `S-1-5-32-549`) |
+| LocalAccount | String |  `True` if account is a local account , `False` if account is a domain account |
+| Members | list | list of [GroupMember objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#groupmember-object) |
+| Host_id | String | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
+# GroupMember object
+    
 # Share object
 # Product object
 # ConfigCheck object
