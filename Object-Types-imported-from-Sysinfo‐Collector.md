@@ -54,24 +54,23 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | WSHTrustPolicy |String | Trust policy for WSH |
 | WSHEnabled | Boolean| Specifies if WSH is enabled |
 | WSHRemote |Boolean | Specifies if WSH remote is enabled |
-| PSInstalledVersions | list | list of PSInstalledVersions objects |
-| Hotfixes | list | list of [Hotfix objects]((https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) |
-| DefenderSettings | list | list of DefenderSetting objects |
-| - | - |List fields with referenced objects | 
-| Printers | list | list of [Printer objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) |
-| NetAdapters | | |
-| NetIPAddresses | | |
-| Services | | |
-| Users | | |
-| Groups | | |
-| Shares | | |
-| Products | | |
-| ConfigChecks | | |
-| RegistryChecks | | |
-| FileExistChecks | | |
-| PathACLChecks | | |
-| Routes | | |
-| NTP  | | |
+| PSInstalledVersions | list | list of [PSInstalledVersions objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#psinstalledversions-object) |
+| Hotfixes | list | list of [Hotfix objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#hotfix-object) |
+| DefenderSettings | list | list of [DefenderSetting objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#defendersetting-object) |
+| Printers | list | list of [Printer objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#printer-object) |
+| NetAdapters |list | list of [NetAdapter objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#netadapter-object) |
+| NetIPAddresses |list | list of [NetIPAddresses objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#netipaddress-object) |
+| Services|list | list of [Service objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#service-object) |
+| Users |list | list of [User objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#user-object) |
+| Groups |list | list of [Group objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#group-object) |
+| Shares |list | list of [Share objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#share-object) |
+| Products |list | list of [Product objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#product-object) |
+| ConfigChecks |list | list of [ConfigCheck objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#configcheck-object) |
+| RegistryChecks |list | list of [RegistryCheck objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#registrycheck-object) |
+| FileExistChecks |list | list of [FileExistCheck objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#fileexistcheck-object) |
+| PathACLChecks |list | list of [PathACLCheck objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#pathaclcheck-object) |
+| Routes |list | list of [Route objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#route-object) |
+| NTP  |list | list of [NTP objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#ntp-object) |
 
 
 **Example**:
@@ -88,7 +87,23 @@ A host object has a large amount of attributes as well as lists of referenced ob
 
 
 # PSInstalledVersions object
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| PSVersion     | String | The Windows PowerShell version number | 
+| PSCompatibleVersion | String | Versions of Windows PowerShell that are compatible with the current version| 
+| PSPath | String | | 
+| RuntimeVersion | String | | 
+| ConsoleHostModuleName | String | | 
+| Host_id | String | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
+
+
+
 # Hotfix object
+# DefenderSetting object
 # NetAdapter object
 # NetIPAddress object
 # Printer object
