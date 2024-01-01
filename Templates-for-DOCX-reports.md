@@ -24,62 +24,12 @@ Each function generating a report has a `report` object injected. The following 
 For reports generating a list of hosts a "HostReport" template could be used. Beside the `report` object a list of `hosts` is injected.
 
 ## Storage Location 
-Report templates of this type must be stored under: `data-directories/reports/templates/reports/HostReports/`
+Report templates of this type must be stored under: `data-directories/reports/templates/reports/HostReports/`. A basic template is already their but specific templates can be added in this folder. Those can be chosen when exporting a Report/Finding. 
 
-## Description of Host object
-A host object has a large amount of attributes as well as lists of referenced objects that could be accessed. The following attributes are directly accessible: 
-* id
-* Hostname
-* Domain
-* DomainRole
-* OSVersion
-* OSBuildNumber
-* OSName
-* OSInstallDate
-* OSProductType
-* LogonServer
-* TimeZone
-* KeyboardLayout
-* HyperVisorPresent
-* DeviceGuardSmartStatus
-* SystemGroup
-* Location
-* Label
-* LastUpdate
-* Whoami
-* WhoamiIsAdmin
-* PSVersion
-* PS2Installed
-* PSScriptBlockLogging
-* BiosManufacturer
-* BiosName
-* BiosVersion
-* BiosSerial
-* AutoAdminLogon
-* ForceAutoLogon
-* DefaultPassword
-* DefaultUserName
-* DefaultDomain
-* FwProfileDomain
-* FwProfilePrivate
-* FwProfilePublic
-* AcceptTrustedPublisherCerts
-* DisableWindowsUpdateAccess
-* ElevateNonAdmins
-* TargetGroup
-* TargetGroupEnabled
-* WUServer
-* WUStatusServer
-* SMBv1Enabled
-* SMBv2Enabled
-* SMBEncryptData
-* SMBEnableSecuritySignature
-* SMBRequireSecuritySignature
-* WSHTrustPolicy
-* WSHEnabled
-* WSHRemote
+## Object Type host
+see [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector) for details description
 
-**Example**:
+## Example
 ```
 {% if hosts %}
 
@@ -89,39 +39,7 @@ A host object has a large amount of attributes as well as lists of referenced ob
 
 {% endif %}
 
-```
 
-Furthermore the following references exist which allow to iterate through those objects as well.
-
-* PSInstalledVersions
-* Hotfixes
-* DefenderSettings
-* Printers
-* NetAdapters
-* NetIPAddresses
-* Services
-* Users
-* Groups
-* Shares
-* Products
-* ConfigChecks
-* RegistryChecks
-* FileExistChecks
-* PathACLChecks
-* Routes
-
-**Example**:
-```
-...
-{% for hf in hosts.Hotfixes %}
-{{ hf.HotfixId  }}
-{{ hf.InstalledOn  }}
-{{ hf.Description  }}
-{% endfor %}
-
-{% endif %}
-
-```
 
 
 # GroupReports 
