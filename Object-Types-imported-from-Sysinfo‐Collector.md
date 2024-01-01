@@ -92,10 +92,10 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | ------------- |:---------| :-----------------------------|
 | id            | Integer | Primary Key | 
 | PSVersion     | String | The Windows PowerShell version number | 
-| PSCompatibleVersion | String | Versions of Windows PowerShell that are compatible with the current version| 
-| PSPath | String | | 
-| RuntimeVersion | String | | 
-| ConsoleHostModuleName | String | | 
+| PSCompatibleVersion | String | Versions of Windows PowerShell that are compatible with the current version (e.g., `1.0, 2.0`) | 
+| PSPath | String | (e.g., `Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PowerShell\1\PowerShellEngine`) | 
+| RuntimeVersion | String | The current Windows PowerShell version number (e.g., `v2.0.50727`) | 
+| ConsoleHostModuleName | String | (e.g., `C:\Windows\System32\WindowsPowerShell\v1.0\Microsoft.PowerShell.ConsoleHost.dll`) | 
 | Host_id | String | foreign Key for Host object | 
 | Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
 
@@ -108,7 +108,7 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | ------------- |:---------| :-----------------------------|
 | id            | Integer | Primary Key | 
 | HotfixId     | String | ID number of Hotfix (e.g., `KB4512578`) | 
-| InstalledOn | DateTime | Date of installation |  
+| InstalledOn | DateTime | Date of installation (e.g., `2019-09-07 00:00:00.000000`) |  
 | Description | String | Description of Hotfix (e.g., `Security Update` ) | 
 | Host_id | String | foreign Key for Host object | 
 | Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
@@ -117,6 +117,18 @@ A host object has a large amount of attributes as well as lists of referenced ob
 # DefenderSetting object
 
 # NetAdapter object
+
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| MacAddress    | String | ID number of Hotfix (e.g., `08-00-27-11-22-33`) | 
+| Status | String | (e.g., `Up`) |
+| Name | String | (e.g., `Ethernet`) |
+| InterfaceDescription | String | (e.g., `Intel(R) PRO/1000 MT Desktop Adapter`) |
+| Host_id | String | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
 # NetIPAddress object
 # Printer object
 # Service object 
