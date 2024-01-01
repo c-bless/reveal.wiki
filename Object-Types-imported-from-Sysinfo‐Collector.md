@@ -103,7 +103,19 @@ A host object has a large amount of attributes as well as lists of referenced ob
 
 
 # Hotfix object
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| HotfixId     | String | ID number of Hotfix (e.g., `KB4512578`) | 
+| InstalledOn | DateTime | Date of installation |  
+| Description | String | Description of Hotfix (e.g., `Security Update` ) | 
+| Host_id | String | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+    
+
 # DefenderSetting object
+
 # NetAdapter object
 # NetIPAddress object
 # Printer object
