@@ -1,7 +1,5 @@
 
-# Description of object types imported from sysinfo-collector
-
-## Host object
+# Host object
 A host object has a large amount of attributes as well as lists of referenced objects that could be accessed. The following attributes are directly accessible: 
 
 | Attribute     | Type     | Description                   |
