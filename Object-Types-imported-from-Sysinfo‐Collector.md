@@ -223,6 +223,19 @@ Used to store binary permissions per service and user.
 
 # GroupMember object
     
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Name of the Windows user account (e.g., `Authenticated Users`) |
+| Caption | String | A short textual description of the object (e.g., `DC\Authenticated Users`) |
+| Domain | String | Name of the Windows domain to which a user account belongs (e.g., `DC`) |
+| SID | String | Security identifier (SID) for this account (e.g., `S-1-5-11`) |
+| AccountType    | String | Type of account (e.g., `None`, `512` = Normal account) | 
+| Group_id | String | foreign Key for Group object | 
+| Group | String | reference to [Group object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#group-object) | 
+
+
 # Share object
 # Product object
 # ConfigCheck object
