@@ -31,6 +31,7 @@ Report templates of this type must be stored under: `data-directories/reports/te
 see [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector) for details description
 
 ## Example
+
 ```
 {% if hosts %}
 
@@ -39,7 +40,7 @@ see [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-f
 {% endfor %}
 
 {% endif %}
-
+```
 
 
 
