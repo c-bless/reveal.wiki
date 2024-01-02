@@ -162,7 +162,6 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | StartName | String | (e.g., ``) |
 | SystemName | String | (e.g., ``) |
 | DisplayName | String | (e.g., `DHCP Client`) |
-| Running | String | (e.g., ``) |
 | AcceptStop | String | (e.g., `True`) |
 | AcceptPause | String | (e.g., `True`) |
 | ProcessId | String | (e.g., `1148`) |
