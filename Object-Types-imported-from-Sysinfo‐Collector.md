@@ -155,12 +155,12 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | id            | Integer | Primary Key | 
 | Caption    | String | (e.g., `DHCP Client`) | 
 | Description | String | (e.g., ``) | 
-| Name | String | (e.g., `Dhcp`) | 
+| Name | String | Name of service (e.g., `Dhcp`) | 
 | StartMode | String | (e.g., `Auto`) | 
 | PathName | String | (e.g., `C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p`) |
-| Started | String | (e.g., `True`) |
-| StartName | String | (e.g., ``) |
-| SystemName | String | (e.g., ``) |
+| Started | String | Specifies is service has been started / is running (e.g., `True`) |
+| StartName | String | User context in which service is running (e.g., `LocalSystem`) |
+| SystemName | String | Hostname (e.g., `HMI1`) |
 | DisplayName | String | (e.g., `DHCP Client`) |
 | AcceptStop | String | (e.g., `True`) |
 | AcceptPause | String | (e.g., `True`) |
@@ -236,6 +236,43 @@ Used to store binary permissions per service and user.
 
 
 # Share object
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Name of the share (e.g., ``) |
+| Path | String | Windows Path the service is installed to  (e.g., ``) |
+| Description | String | Name of the Windows domain to which a user account belongs (e.g., `DC`) |
+| NTFSPermissions | list | list of ACLs on file system (NTFS). see [ShareACLNTFS object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#shareaclntfs-object) | 
+| SharePermissions    | list | list of ACLs / share permissions. see [ShareACL object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#shareacl-object) | 
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
+# ShareACL Object
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Name of the share (e.g., `SYSVOL`) |
+| ScopeName | String | Name of the share (e.g., `*`) |
+| AccountName | String | Name of user account (e.g., `BUILTIN\Administrators`) |
+| AccessControlType | String | Type of permission (e.g., `Allow`) |
+| AccessRight | String | Access right granted (e.g., `Full`. `Read`, `Change`) |
+| Share_id | Integer | foreign Key for Share object | 
+| Share | String | reference to [Share object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#share-object) |
+
+# ShareACLNTFS Object
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Name of the share (e.g., `BATCH`) |
+| AccountName | String | Name of user account (e.g., `HMI1\SIMATIC BATCH`) |
+| AccessControlType | String | Type of permission (e.g., `Allow`) |
+| AccessRight | String | Access right granted (e.g., `FullControl`) |
+| Share_id | Integer | foreign Key for Share object | 
+| Share | String | reference to [Share object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#share-object) |
+
 # Product object
 # ConfigCheck object
 # RegistryCheck object
