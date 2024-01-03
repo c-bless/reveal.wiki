@@ -274,6 +274,21 @@ Used to store binary permissions per service and user.
 | Share | String | reference to [Share object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#share-object) |
 
 # Product object
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Caption | String | Name of the share (e.g., `Java 8 Update 152`) |
+| InstallDate | String | date of installation (e.g., `20191230`) |
+| Description | String | Description of product (e.g., `Java 8 Update 152`) |
+| Vendor | String | Vendor of product (e.g., `Oracle Corporation`) |
+| Name | String | Name of Product (e.g., `Java 8 Update 152`) |
+| Version | String | Version number of product (e.g., `8.0.1520.16`) |
+| InstallLocation | String | Windows Path the product is installed to  (e.g., `D:\Program Files (x86)\Java\jre1.8.0_152\`) |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
+
 # ConfigCheck object
 # RegistryCheck object
 # FileExistCheck object
