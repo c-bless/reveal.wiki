@@ -64,6 +64,7 @@ Example (first draft version, enumeration of AD infos with AD-Module, less infor
 Files can be uploaded and imported via web interface:
 
 1. Upload Files: *Import Data* -> *Upload Files* -> choose XML files to upload (results from collector scripts)
+   ![](/images/upload_files.png)
 2. Import Files: *Import Data* -> *Import Files* -> Import Files one by one or all at once.
 
 ## Manual import via FLASK command (without Docker) ###
