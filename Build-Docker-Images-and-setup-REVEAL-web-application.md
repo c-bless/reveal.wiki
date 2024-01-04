@@ -32,7 +32,7 @@ It is recommended to change db user passwords before building Docker images. Tho
 ## Command Overview 
 
 | Command     | Description                   |
-| ------------- |:---------| :-----------------------------|
+| ------------- | :-----------------------------|
 | make build    | Download AdminLTE / Bootstrap dependencies and Build Docker Images |
 | make run      | Start docker images (DB, Web app, API, NGINX reverse Proxy) |
 | make init-db  | Create first user and import End of Life dates | 
