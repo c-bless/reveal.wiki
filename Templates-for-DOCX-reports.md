@@ -28,7 +28,7 @@ For reports generating a list of hosts a "HostReport" template could be used. Be
 Report templates of this type must be stored under: `data-directories/reports/templates/reports/HostReports/`. A basic template is already their but specific templates can be added in this folder. Those can be chosen when exporting a Report/Finding. 
 
 ## Object Type host
-see [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector) for details description
+see [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) for details description
 
 ## Example
 
@@ -51,17 +51,9 @@ For reports generating a list of groups a "GroupReport" template could be used. 
 Report templates of this type must be stored under: `data-directories/reports/templates/reports/GroupReports/`
 
 ## Description of Group object
-A group object has the following attributes that are directly accessible: 
- 
-* id
-* Name
-* Caption
-* Description
-* SID
-* LocalAccount
-* Members
-* Host_id (referenced Host)
-* Host (referenced Host, see Host object for accessible attributes)
+
+see [Group object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#group-object) for details description
+
 
 **Example**:
 ```
