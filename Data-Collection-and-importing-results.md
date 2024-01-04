@@ -66,7 +66,7 @@ Files can be uploaded and imported via web interface:
 1. Upload Files: *Import Data* -> *Upload Files* -> choose XML files to upload (results from collector scripts)
 2. Import Files: *Import Data* -> *Import Files* -> Import Files one by one or all at once.
 
-### Manual import via FLASK command (without Docker) ###
+## Manual import via FLASK command (without Docker) ###
 
 Needs to be run from root directory of this repository and `FLASK_APP=reveal.app:app` must be set
 
