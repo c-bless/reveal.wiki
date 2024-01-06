@@ -25,7 +25,7 @@ Each function generating a report has a `report` object injected. The following 
 For reports generating a list of hosts a "HostReport" template could be used. Beside the `report` object a list of `hosts` is injected.
 
 ## Storage Location 
-Report templates of this type must be stored under: `data-directories/reports/templates/reports/HostReports/`. A basic template is already their but specific templates can be added in this folder. Those can be chosen when exporting a Report/Finding. 
+Report templates of this type must be stored under: `data-directories/reports/templates/reports/HostReports/`. A basic template is already their but specific templates can be added to this folder. Those can be chosen when exporting a Report/Finding. 
 
 ## Object Type host
 see [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) for details description
@@ -68,13 +68,33 @@ see [Group object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-
 ```
 
 # RegistryCheckDictReport 
-TODO 
+For reports generating a list of hosts a "RegistryCheckDictReport" template could be used. Beside the `report` object a list of `dicts` is injected. This  `dict` is of type `key:value`, where `key` is of type `string` and the `value` is a `list` of `RegistryCheck` objects. 
+
+## Storage Location 
+Report templates of this type must be stored under: `data-directories/reports/templates/reports/RegistryCheckDictReports/`. A basic template is already their but specific templates can be added to this folder. Those can be chosen when exporting a Report/Finding. 
+
+## Object Type host
+see [RegistryCheck object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#registrycheck-object) for details description
+
+**Example:**
+
+```
+{% if hotkey_dict %}
+
+{% for h in hotkey_dict %}
+{{ h }}
+{%tr for c in hotkey_dict[h] %}
+{{ c.Host }} / {{ c.Host.SystemGroup }} / {{ c.Host.Location }}
+{%tr endfor %}
+{% endfor %}
+{% endif %}
+``` 
 
 # ServiceReports 
 For reports generating a list of groups a "ServiceReport" template could be used. Beside the `report` object a list of `services` is injected.
 
 ## Storage Location 
-Report templates of this type must be stored under: `data-directories/reports/templates/reports/ServiceReports/`
+Report templates of this type must be stored under: `data-directories/reports/templates/reports/ServiceReports/`. A basic template is already their but specific templates can be added to this folder. Those can be chosen when exporting a Report/Finding. 
 
 ## Description of Group object
 
