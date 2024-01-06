@@ -290,6 +290,21 @@ Used to store binary permissions per service and user.
 
 
 # ConfigCheck object
+Table for manually added results of config checks done in PowerShell script. 
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Name of the config check (e.g., `PSv2Installed` )|
+| Component | String | Name of the component the check has tested (e.g., `PS` )|
+| Method | String | Method used to perform tests (e.g., `Registry` )|
+| Key | String | Tested key / identifier (e.g., `HKLM:\SOFTWARE\Microsoft\PowerShell\1\PowerShellEngine\PowerShellVersion` )|
+| Value | String | current value (e.g., `2.0` )|
+| Result | String | Result of test (e.g., `Installed` )|
+| Message | String | Message that was added via PowerShell script (e.g., `PS Version 2.0 installed` )|
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
 # RegistryCheck object
 # FileExistCheck object
 # PathACLCheck object
