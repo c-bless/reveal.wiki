@@ -30,7 +30,8 @@ It is recommended to change db user passwords before building Docker images. Tho
 
    ![](https://github.com/c-bless/reveal/wiki/images/login.png)
 
-** Known issues **
+**Known issues**
+
 In some cases it could be that style sheet is not loaded properly (not yet figured out why it not properly copied to container). This could be fixed by running the build process again by running the following commands 
 
 ```
