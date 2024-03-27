@@ -26,7 +26,7 @@ It is recommended to change db user passwords before building Docker images. Tho
 
    ![](https://github.com/c-bless/reveal/wiki/images/make-init-db.png)
 
-4. Open [REVEAL web interface](https://localhost) using credentials displayed in previous step. (Password can be changed later in user profile page)
+4. Open [REVEAL web interface](https://localhost) using credentials displayed in previous step. (Password can be changed later in user profile page) In some cases it could be that style sheet is not loaded properly. This could be fixed by running the build process again (make stop, make clean, make build). 
 
    ![](https://github.com/c-bless/reveal/wiki/images/login.png)
 
