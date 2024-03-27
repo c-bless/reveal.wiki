@@ -32,7 +32,7 @@ It is recommended to change db user passwords before building Docker images. Tho
 
 **Known issues**
 
-In some cases it could be that style sheet is not loaded properly (not yet figured out why it not properly copied to container). This could be fixed by running the build process again by running the following commands 
+In some cases it could be that style sheet is not loaded properly (not yet figured out why it not properly copied to container). This could be fixed by running the build process again. Run the following commands 
 
 ```
 make stop
