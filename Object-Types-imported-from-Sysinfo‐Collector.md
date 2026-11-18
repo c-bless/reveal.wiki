@@ -15,6 +15,7 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | OSProductType | String |  (e.g., `WorkStation`, `Server`, `DomainController` ) |
 | LogonServer | String | Name of the logon server (e.g., `\\DC` ) |
 | TimeZone | String | Name of time zone (e.g., `(UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna`|
+| CollectionDate | DateTime | Date and time when the collector script was executed (e.g., `2026-11-14 09:30:15`). Empty for results of older collector versions without this field |
 | KeyboardLayout | String | Layout of current keyboard (e.g., `de-DE`) |
 | HyperVisorPresent | Boolean | `True` if running as VM, `False` when native system|
 | DeviceGuardSmartStatus | String |Verifies if Device Guard is Enabled or Disabled (e.g., `Off`) |
