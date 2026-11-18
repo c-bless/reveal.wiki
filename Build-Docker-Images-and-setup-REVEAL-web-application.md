@@ -14,6 +14,8 @@ It is recommended to change db user passwords before building Docker images. Tho
 - service/web/webapp.env (password in connection string: DATABASE_URL)
 - service/api/webapi.env (password in connection string: DATABASE_URL)
 
+Since v0.7 this is automatically done. An unchanged 'CHANGEMEREVEALPW' is automatically replaced by an generated password during build phase.
+
 **Build and Setup**
 
 1. Download AdminLTE / Bootstrap dependencies and Build Docker Images `make build`. *It is recommended to changes
@@ -30,15 +32,6 @@ It is recommended to change db user passwords before building Docker images. Tho
 
    ![](https://github.com/c-bless/reveal/wiki/images/login.png)
 
-**Known issues**
-
-In some cases it could be that style sheet is not loaded properly (not yet figured out why it not properly copied to container). This could be fixed by running the build process again. Run the following commands 
-
-```
-make stop
-make clean
-make build
-```
  
 
 **Ports reachable on docker containers:**
