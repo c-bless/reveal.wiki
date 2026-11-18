@@ -15,7 +15,6 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | OSProductType | String |  (e.g., `WorkStation`, `Server`, `DomainController` ) |
 | LogonServer | String | Name of the logon server (e.g., `\\DC` ) |
 | TimeZone | String | Name of time zone (e.g., `(UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna`|
-| CollectionDate | DateTime | Date and time when the collector script was executed (e.g., `2026-11-14 09:30:15`). Empty for results of older collector versions without this field |
 | KeyboardLayout | String | Layout of current keyboard (e.g., `de-DE`) |
 | HyperVisorPresent | Boolean | `True` if running as VM, `False` when native system|
 | DeviceGuardSmartStatus | String |Verifies if Device Guard is Enabled or Disabled (e.g., `Off`) |
@@ -23,6 +22,7 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | Location | String | Name of the location specified as parameter when executing collector script (e.g., `Production Area 1`) |
 | Label | String | Name of the LABEL specified as parameter when executing collector script (e.g., `Inventory Name/Number`) |
 | LastUpdate | DateTime | Date of last Windows update (e.g., `2019-09-07 00:00:00`) |
+| CollectionDate | DateTime | Date and time when the collector script was executed (e.g., `2026-11-14 09:30:15`). Empty for results of older collector versions without this field |
 | Whoami | String | Name of user account in which context the script was executed (e.g., `Administrator`)|
 | WhoamiIsAdmin | Boolean | Specifies if the current user (see whoami) is member of Administrators group |
 | PSVersion |String | active PowerShell version which was used to run the script (e.g., `5.1.17763.592`) |
@@ -57,6 +57,7 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | WSHRemote |Boolean | Specifies if WSH remote is enabled |
 | PSInstalledVersions | list | list of [PSInstalledVersions objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#psinstalledversions-object) |
 | Hotfixes | list | list of [Hotfix objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#hotfix-object) |
+| DefenderStatus | list | list of [DefenderStatus objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#defenderstatus-object) |
 | DefenderSettings | list | list of [DefenderSetting objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#defendersetting-object) |
 | Printers | list | list of [Printer objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#printer-object) |
 | NetAdapters |list | list of [NetAdapter objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#netadapter-object) |
@@ -71,7 +72,7 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | FileExistChecks |list | list of [FileExistCheck objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#fileexistcheck-object) |
 | PathACLChecks |list | list of [PathACLCheck objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#pathaclcheck-object) |
 | Routes |list | list of [Route objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#route-object) |
-| NTP  |list | list of [NTP objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#ntp-object) |
+| NTPSettings  |list | list of [NTP objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#ntp-object) |
 
 
 **Example**:
@@ -115,7 +116,62 @@ A host object has a large amount of attributes as well as lists of referenced ob
 | Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
     
 
+# DefenderStatus object
+Status of Microsoft Defender (output of `Get-MpComputerStatus`).
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| AMEngineVersion | String | Version of the antimalware engine (e.g., `1.1.24090.11`) |
+| AMProductVersion | String | Version of the antimalware product (e.g., `4.18.24090.11`) |
+| AMServiceEnabled | Boolean | `True` if the antimalware service is enabled |
+| AMServiceVersion | String | Version of the antimalware service |
+| AntispywareEnabled | Boolean | `True` if antispyware protection is enabled |
+| AntispywareSignatureLastUpdated | String | Date of the last antispyware signature update |
+| AntispywareSignatureVersion | String | Version of the antispyware signatures |
+| AntivirusEnabled | Boolean | `True` if antivirus protection is enabled |
+| AntivirusSignatureLastUpdated | String | Date of the last antivirus signature update |
+| AntivirusSignatureVersion | String | Version of the antivirus signatures |
+| BehaviorMonitorEnabled | Boolean | `True` if behavior monitoring is enabled |
+| IoavProtectionEnabled | Boolean | `True` if scanning of downloaded files and attachments (IOAV) is enabled |
+| IsVirtualMachine | Boolean | `True` if the system is a virtual machine |
+| NISEnabled | Boolean | `True` if the network inspection system (NIS) is enabled |
+| NISEngineVersion | String | Version of the NIS engine |
+| NISSignatureLastUpdated | String | Date of the last NIS signature update |
+| NISSignatureVersion | String | Version of the NIS signatures |
+| OnAccessProtectionEnabled | Boolean | `True` if on-access protection is enabled |
+| RealTimeProtectionEnabled | Boolean | `True` if real-time protection is enabled |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
 # DefenderSetting object
+Settings of Microsoft Defender (output of `Get-MpPreference`).
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| DisableArchiveScanning | Boolean | `True` if scanning of archive files (e.g., `.zip`, `.cab`) is disabled |
+| DisableAutoExclusions | Boolean | `True` if automatic exclusions (e.g., for server roles) is disabled |
+| DisableBehaviorMonitoring | Boolean | `True` if behavior monitoring is disabled |
+| DisableBlockAtFirstSeen | Boolean | `True` if Block at First Sight (cloud protection) is disabled |
+| DisableCatchupFullScan | Boolean | `True` if catch-up full scans is disabled |
+| DisableCatchupQuickScan | Boolean | `True` if catch-up quick scans is disabled |
+| DisableEmailScanning | Boolean | `True` if scanning of e-mails / mailbox files is disabled |
+| DisableIntrusionPreventionSystem | Boolean | `True` if network protection against exploitation of known vulnerabilities is disabled |
+| DisableIOAVProtection | Boolean | `True` if scanning of downloaded files and attachments is disabled |
+| DisableRealtimeMonitoring | Boolean | `True` if real-time protection is disabled |
+| DisableRemovableDriveScanning | Boolean | `True` if scanning of removable drives during full scans is disabled |
+| DisableRestorePoint | Boolean | `True` if creation of a restore point before cleaning is disabled |
+| DisableScanningMappedNetworkDrivesForFullScan | Boolean | `True` if scanning of mapped network drives during full scans is disabled |
+| DisableScanningNetworkFiles | Boolean | `True` if scanning of files on network shares is disabled |
+| DisableScriptScanning | Boolean | `True` if scanning of scripts is disabled |
+| EnableNetworkProtection | Integer | Network protection: `0` = disabled, `1` = enabled (block mode), `2` = audit mode |
+| NetworkProtectionState | String | Label of `EnableNetworkProtection` (e.g., `Audit mode`). Read-only property, not stored in the database |
+| ExclusionPath | String | Paths excluded from scanning, separated by spaces (e.g., `C:\Temp D:\Data`). Starts with `N/A` if the exclusions could not be read (missing permissions) |
+| ExclusionProcess | String | Processes excluded from scanning, separated by spaces (e.g., `app.exe`). Starts with `N/A` if the exclusions could not be read |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
 
 # NetAdapter object
 
@@ -146,6 +202,20 @@ A host object has a large amount of attributes as well as lists of referenced ob
     
 
 # Printer object
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Name of the printer (e.g., `Microsoft Print to PDF`) |
+| Type | String | Type of the printer (e.g., `Local`, `Connection`) |
+| DriverName | String | Name of the printer driver (e.g., `Microsoft Print To PDF`) |
+| ShareName | String | Name of the share if the printer is shared |
+| PortName | String | Name of the port (e.g., `PORTPROMPT:`, `192.168.1.20`) |
+| Shared | String | `True` if the printer is shared |
+| Published | String | `True` if the printer is published in Active Directory |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
 
 
 
@@ -307,7 +377,91 @@ Table for manually added results of config checks done in PowerShell script.
 | Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
 
 # RegistryCheck object
+Results of the registry checks defined in the collector script.
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Name of the check |
+| Category | String | Category of the check (e.g., `Hardening`) |
+| Description | String | Description of the check |
+| Tags | String | Tags of the check (e.g., `LSA, Credentials`) |
+| Path | String | Registry path (e.g., `HKLM:\SYSTEM\CurrentControlSet\Control\Lsa`) |
+| Key | String | Name of the registry value (e.g., `RunAsPPL`) |
+| Expected | String | Expected value (e.g., `1`) |
+| KeyExists | Boolean | `True` if the registry value exists |
+| ValueMatch | Boolean | `True` if the current value matches the expected value |
+| CurrentValue | String | Current value on the host |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
 # FileExistCheck object
+Results of the file checks defined in the collector script (does a file exist / does it have the expected hash).
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Name of the check |
+| File | String | Path of the file (e.g., `C:\Windows\System32\cmd.exe`) |
+| ExpectedHASH | String | Expected hash of the file |
+| FileExist | Boolean | `True` if the file exists |
+| HashMatch | Boolean | `True` if the current hash matches the expected hash |
+| HashChecked | Boolean | `True` if the hash was checked (an expected hash was defined and the file exists) |
+| CurrentHash | String | Current hash of the file |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
 # PathACLCheck object
+Permissions (NTFS) of paths checked by the collector script.
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Path | String | Checked path (e.g., `C:\Program Files\App`) |
+| ACLStr | String | All ACL entries as text, one line per entry (used for searching) |
+| ACLs | list | list of [PathACL objects](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#pathacl-object) |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
+
+# PathACL object
+Single ACL entry of a [PathACLCheck object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#pathaclcheck-object).
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Name | String | Path the ACL entry belongs to (e.g., `C:\Program Files\App`) |
+| AccountName | String | Name of the account (e.g., `BUILTIN\Users`) |
+| AccessControlType | String | Type of permission (e.g., `Allow`, `Deny`) |
+| AccessRight | String | Access right granted (e.g., `FullControl`, `Modify`, `ReadAndExecute`) |
+| PathACLCheck_id | Integer | foreign Key for PathACLCheck object |
+| PathACLCheck | String | reference to [PathACLCheck object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#pathaclcheck-object) |
+
 # Route object
+IP routes of the host (output of `Get-NetRoute`).
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| AddressFamily | String | Address family (e.g., `IPv4`, `IPv6`) |
+| DestinationPrefix | String | Destination network (e.g., `0.0.0.0/0`, `192.168.1.0/24`) |
+| InterfaceAlias | String | Name of the interface (e.g., `Ethernet0`) |
+| NextHop | String | Next hop / gateway (e.g., `192.168.1.1`) |
+| RouteMetric | String | Metric of the route (e.g., `256`) |
+| IfIndex | Integer | Index of the interface |
+| InterfaceMetric | Integer | Metric of the interface |
+| IsStatic | Boolean | `True` if the route is static |
+| AdminDistance | Integer | Administrative distance of the route |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) |
+
 # NTP object
+Time synchronization settings of the host (W32Time).
+
+| Attribute     | Type     | Description                   |
+| ------------- |:---------| :-----------------------------|
+| id            | Integer | Primary Key | 
+| Server | String | Configured time server(s) (e.g., `time.windows.com,0x9`) |
+| Type | String | Synchronization type (e.g., `NTP` = manual server, `NT5DS` = domain hierarchy) |
+| UpdateInterval | Integer | Update interval of the time service |
+| Host_id | Integer | foreign Key for Host object | 
+| Host | String | reference to [Host object](https://github.com/c-bless/reveal/wiki/Object-Types-imported-from-Sysinfo%E2%80%90Collector#host-object) | 
